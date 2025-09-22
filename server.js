@@ -11,7 +11,9 @@ dotenv.config();
 const app = express();
 const PORT = process.env.PORT || 3000;
 
-// 🔑 Firestore init
+import admin from "firebase-admin";
+
+// 🔑 Firestore init using env variables
 const serviceAccount = {
   type: "service_account",
   project_id: process.env.FIREBASE_PROJECT_ID,
@@ -25,11 +27,9 @@ const serviceAccount = {
   client_x509_cert_url: process.env.FIREBASE_CLIENT_X509_CERT_URL
 };
 
-import admin from "firebase-admin";
 admin.initializeApp({
   credential: admin.credential.cert(serviceAccount)
 });
-
 
 const db = admin.firestore();
 const chaptersCollection = db.collection("chapters");
